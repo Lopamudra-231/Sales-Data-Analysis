@@ -1,0 +1,26 @@
+import pandas as pd
+import numpy as np
+from datetime import datetime, timedelta
+
+np.random.seed(42)
+
+products = ['Laptop','Mobile','Headphones','Shoes','T-Shirt','Watch','Chair','Table']
+cats = {'Laptop':'Electronics','Mobile':'Electronics','Headphones':'Electronics','Shoes':'Fashion','T-Shirt':'Fashion','Watch':'Fashion','Chair':'Furniture','Table':'Furniture'}
+prices = {'Laptop':50000,'Mobile':15000,'Headphones':2000,'Shoes':2500,'T-Shirt':800,'Watch':3000,'Chair':4000,'Table':6000}
+cities = ['Kolkata','Howrah','Salt Lake','Barrackpore','Durgapur','Siliguri','Asansol']
+names = ['Rahul','Priya','Amit','Sneha','Rohit','Pooja','Arjun','Ananya','Vikash','Rina','Sayan','Mita','Deb','Kavita','Ritu']
+
+rows=[]
+start = datetime(2024,1,1)
+probs = [0.25,0.25,0.10,0.10,0.08,0.08,0.07,0.07]
+for i in range(1,1001):
+    d = start + timedelta(days=int(np.random.randint(0,365)))
+    prod = np.random.choice(products, p=probs)
+    price = int(prices[prod] * np.random.uniform(0.95,1.05))
+    qty = int(np.random.randint(1,4)) if prod in ['Laptop','Mobile'] else int(np.random.randint(1,6))
+    rows.append([i, d.strftime('%Y-%m-%d'), prod, cats[prod], price, qty, cities[int(np.random.randint(0,len(cities)))], names[int(np.random.randint(0,len(names)))]])
+
+df = pd.DataFrame(rows, columns=['Order_ID','Date','Product','Category','Price','Quantity','City','Customer'])
+df.to_csv('sales_data.csv', index=False)
+print("Done! Total rows:", len(df))
+print(df.head(10))
